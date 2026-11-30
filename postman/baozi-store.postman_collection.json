@@ -1,0 +1,133 @@
+{
+	"info": {
+		"name": "Baozi Store API",
+		"description": "Collection para testar a API REST da Baozi Store. ANTES DE USAR: edite a variavel 'nomeCliente' da collection com SEU NOME + RU (ex.: Luciane123456).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{ "key": "baseUrl", "value": "http://localhost:8080" },
+		{ "key": "nomeCliente", "value": "SeuNome123456" },
+		{ "key": "clienteId", "value": "1" },
+		{ "key": "produtoId", "value": "1" },
+		{ "key": "pedidoId", "value": "1" }
+	],
+	"item": [
+		{
+			"name": "1 - Clientes",
+			"item": [
+				{
+					"name": "Criar Cliente",
+					"event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+						"if (pm.response.code === 201) { pm.collectionVariables.set('clienteId', pm.response.json().id); }",
+						"pm.test('Status 201 Created', () => pm.response.to.have.status(201));"
+					] } }],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n    \"nome\": \"{{nomeCliente}}\",\n    \"clienteDesde\": \"2026-11-30\"\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/clientes", "host": ["{{baseUrl}}"], "path": ["clientes"] }
+					}
+				},
+				{
+					"name": "Listar Clientes",
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/clientes", "host": ["{{baseUrl}}"], "path": ["clientes"] } }
+				},
+				{
+					"name": "Buscar Cliente por ID",
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/clientes/{{clienteId}}", "host": ["{{baseUrl}}"], "path": ["clientes", "{{clienteId}}"] } }
+				},
+				{
+					"name": "Atualizar Cliente (opcional)",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n    \"nome\": \"{{nomeCliente}}\",\n    \"clienteDesde\": \"2026-11-01\"\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/clientes/{{clienteId}}", "host": ["{{baseUrl}}"], "path": ["clientes", "{{clienteId}}"] }
+					}
+				},
+				{
+					"name": "Excluir Cliente",
+					"request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/clientes/{{clienteId}}", "host": ["{{baseUrl}}"], "path": ["clientes", "{{clienteId}}"] } }
+				}
+			]
+		},
+		{
+			"name": "2 - Produtos",
+			"item": [
+				{
+					"name": "Criar Produto",
+					"event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+						"if (pm.response.code === 201) { pm.collectionVariables.set('produtoId', pm.response.json().id); }",
+						"pm.test('Status 201 Created', () => pm.response.to.have.status(201));"
+					] } }],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n    \"nome\": \"Baozi de Porco\",\n    \"preco\": 8.50,\n    \"estoque\": true\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/produtos", "host": ["{{baseUrl}}"], "path": ["produtos"] }
+					}
+				},
+				{
+					"name": "Listar Produtos",
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/produtos", "host": ["{{baseUrl}}"], "path": ["produtos"] } }
+				},
+				{
+					"name": "Buscar Produto por ID",
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/produtos/{{produtoId}}", "host": ["{{baseUrl}}"], "path": ["produtos", "{{produtoId}}"] } }
+				},
+				{
+					"name": "Atualizar Produto (opcional)",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n    \"nome\": \"Baozi de Porco\",\n    \"preco\": 9.00,\n    \"estoque\": true\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/produtos/{{produtoId}}", "host": ["{{baseUrl}}"], "path": ["produtos", "{{produtoId}}"] }
+					}
+				},
+				{
+					"name": "Excluir Produto",
+					"request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/produtos/{{produtoId}}", "host": ["{{baseUrl}}"], "path": ["produtos", "{{produtoId}}"] } }
+				}
+			]
+		},
+		{
+			"name": "3 - Pedidos",
+			"item": [
+				{
+					"name": "Criar Pedido",
+					"event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+						"if (pm.response.code === 201) { pm.collectionVariables.set('pedidoId', pm.response.json().id); }",
+						"pm.test('Status 201 Created', () => pm.response.to.have.status(201));"
+					] } }],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n    \"clienteId\": {{clienteId}},\n    \"produtoId\": {{produtoId}},\n    \"quantidade\": 6\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/pedidos", "host": ["{{baseUrl}}"], "path": ["pedidos"] }
+					}
+				},
+				{
+					"name": "Listar Pedidos",
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/pedidos", "host": ["{{baseUrl}}"], "path": ["pedidos"] } }
+				},
+				{
+					"name": "Buscar Pedido por ID",
+					"request": { "method": "GET", "url": { "raw": "{{baseUrl}}/pedidos/{{pedidoId}}", "host": ["{{baseUrl}}"], "path": ["pedidos", "{{pedidoId}}"] } }
+				},
+				{
+					"name": "Atualizar Pedido (opcional)",
+					"request": {
+						"method": "PUT",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n    \"clienteId\": {{clienteId}},\n    \"produtoId\": {{produtoId}},\n    \"quantidade\": 10\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/pedidos/{{pedidoId}}", "host": ["{{baseUrl}}"], "path": ["pedidos", "{{pedidoId}}"] }
+					}
+				},
+				{
+					"name": "Excluir Pedido",
+					"request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/pedidos/{{pedidoId}}", "host": ["{{baseUrl}}"], "path": ["pedidos", "{{pedidoId}}"] } }
+				}
+			]
+		}
+	]
+}

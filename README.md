@@ -45,39 +45,3 @@ src/main/java/com/baozistore/
 | GET | `/pedidos/{id}` | Consultar pedido | 200 / 404 |
 | PUT | `/pedidos/{id}` | Atualizar pedido (opcional) | 200 / 400 / 404 |
 | DELETE | `/pedidos/{id}` | Excluir pedido | 204 / 404 |
-
-> **409 Conflict:** cliente/produto com pedidos vinculados não pode ser excluído — exclua o pedido antes.
-> **400 no pedido:** quantidade ≤ 0 ou produto com `estoque: false`.
-
-### Exemplos de JSON
-
-```json
-// POST /clientes
-{ "nome": "Maria123456", "clienteDesde": "2026-11-30" }
-
-// POST /produtos
-{ "nome": "Baozi de Porco", "preco": 8.50, "estoque": true }
-
-// POST /pedidos
-{ "clienteId": 1, "produtoId": 1, "quantidade": 6 }
-```
-
-## Como executar (Eclipse)
-
-1. Ter **MySQL** rodando em `localhost:3306`.
-2. Ajustar `spring.datasource.username` / `password` em `src/main/resources/application.properties`
-   (o banco `baozi_store` é criado automaticamente).
-3. Eclipse: **File > Import > Maven > Existing Maven Projects** → selecionar esta pasta.
-4. Executar `BaoziStoreApplication` com **Run As > Java Application** (ou *Spring Boot App*, se usar o Spring Tools).
-5. A API sobe em `http://localhost:8080`.
-
-Via terminal: `./mvnw spring-boot:run` (Linux/macOS) ou `mvnw.cmd spring-boot:run` (Windows).
-
-## Testes
-
-- **Postman:** importe `postman/baozi-store.postman_collection.json` e edite a variável `nomeCliente`.
-- **Automatizado:** `./mvnw test` (usa H2 em memória, não precisa do MySQL).
-
-## Diagrama de caso de uso
-
-![Caso de uso](docs/caso-de-uso.png)
